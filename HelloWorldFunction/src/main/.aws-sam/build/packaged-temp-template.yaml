@@ -1,0 +1,13 @@
+Resources:
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      Timeout: 300
+      MemorySize: 128
+      Handler: helloworld.SimpleHandlerWrapper::handleRequest
+      CodeUri: s3://com.lavacro.lambda/150c9c9e0f91d3216f362603ac4c1674
+      Runtime: java11
+      Architectures:
+      - x86_64
+    Metadata:
+      SamResourceId: Function

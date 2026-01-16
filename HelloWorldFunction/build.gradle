@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url = uri('https://repo.maven.apache.org/maven2/')
+    }
+}
+
+dependencies {
+    implementation 'com.amazonaws:aws-lambda-java-core:1.2.1'
+    implementation 'com.amazonaws:aws-lambda-java-events:3.11.0'
+    //implementation 'software.amazon.awssdk:aws-core:2.18.41'
+    implementation 'software.amazon.awssdk:services:2.19.4'
+    implementation 'software.amazon.awssdk:lambda:2.19.4'
+    implementation 'software.amazon.awssdk:dynamodb:2.19.8'
+    implementation 'com.google.code.gson:gson:2.10'
+    implementation 'com.google.inject:guice:5.1.0'
+    implementation 'org.projectlombok:lombok:1.18.24'
+    implementation 'org.apache.logging.log4j:log4j-core:2.19.0'
+//    implementation 'org.apache.logging.log4j:log4j12-api:'
+    runtimeOnly 'com.amazonaws:aws-lambda-java-log4j2:1.5.1'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+sourceCompatibility = 11
+targetCompatibility = 11
+
+task buildZip(type: Zip) {
+    from compileJava
+    from processResources
+    into('lib') {
+        from configurations.runtimeClasspath
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

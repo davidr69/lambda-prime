@@ -1,0 +1,16 @@
+<Configuration xmlns="http://logging.apache.org/log4j/2.0/config">
+	<Appenders>
+		<Lambda name="Lambda">
+			<PatternLayout>
+				<pattern>%d{yyy-MM-dd HH:mm:ss} %X{AWSRequestdID} %-5p %c{1} - %m%n</pattern>
+			</PatternLayout>
+		</Lambda>
+	</Appenders>
+	<Loggers>
+		<Root level="INFO">
+			<AppenderRef ref="Lambda"></AppenderRef>
+		</Root>
+		<Logger name="software.amazon.awssdk" level="WARN"/>
+		<Logger name="software.amazon.awssdk.request" level="DEBUG"/>
+	</Loggers>
+</Configuration>
